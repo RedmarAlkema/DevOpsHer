@@ -1,0 +1,201 @@
+################################################################################
+# Secrets / environment
+################################################################################
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+*.der
+*.csr
+secrets/
+**/secrets/
+**/*.secret
+**/*secret*
+**/*apikey*
+**/*api_key*
+**/*token*
+**/*password*
+
+################################################################################
+# Python: bytecode / cache / packaging
+################################################################################
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.conda/
+. python-version
+python-version
+pip-wheel-metadata/
+
+# Build artifacts
+build/
+dist/
+develop-eggs/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage / reports
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+nosetests.xml
+test-results/
+junit.xml
+pytest.xml
+*.cover
+*.py,cover
+
+# Type checker caches
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.pyright/
+
+# Lint / format tool caches
+.ruff_cache/
+.flake8
+.pylint.d/
+.pylint/
+.bandit
+.safety
+.black/
+.isort.cfg
+
+################################################################################
+# Python: common local files
+################################################################################
+*.log
+logs/
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.tmp
+*.swp
+*.swo
+
+################################################################################
+# Jupyter / notebooks (als je ze toch gebruikt)
+################################################################################
+.ipynb_checkpoints/
+
+################################################################################
+# Node (alleen relevant als je ooit tooling toevoegt)
+################################################################################
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+################################################################################
+# OS files
+################################################################################
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+################################################################################
+# IDEs / Editors
+################################################################################
+# VS Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# JetBrains
+.idea/
+*.iml
+
+# Sublime / others
+*.sublime-workspace
+*.sublime-project
+
+################################################################################
+# Docker / Compose local state
+################################################################################
+# Local override files
+docker-compose.override.yml
+compose.override.yml
+
+# Local volumes (als je ooit bind mounts gebruikt zoals ./data)
+data/
+db-data/
+postgres-data/
+pgdata/
+rabbitmq-data/
+**/data/
+**/db-data/
+**/pgdata/
+
+# Docker build outputs (soms lokaal gegenereerd)
+*.tar
+*.img
+
+################################################################################
+# Terraform / IaC (als je later uitbreidt)
+################################################################################
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+################################################################################
+# Git tooling
+################################################################################
+*.orig
+*.rej
+
+################################################################################
+# Project-specific (pas aan als je deze mappen gebruikt)
+################################################################################
+# Laat Docker/compose geen lokale dumps/exports committen
+dumps/
+backup/
+backups/
+exports/
