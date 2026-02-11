@@ -1,6 +1,6 @@
 # TODO (werkvolgorde)
 
-## 0. Repository basis
+## 0. Repository basis ✓
 - [x] README.md invullen (wat is het project + hoe run je het)
 - [x] .env.example invullen met alle variabelen
 - [x] .gitignore aanvullen (Python, venv, __pycache__, .env)
