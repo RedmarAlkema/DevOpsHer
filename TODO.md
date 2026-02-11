@@ -11,11 +11,11 @@
 - [x] Healthchecks (optioneel maar netjes)
 
 ## 2. Order API (extern)
-- [ ] GET /health
-- [ ] POST /orders (opslaan in orders-db)
-- [ ] GET /orders (ophalen uit orders-db)
-- [ ] Na POST: publish event naar RabbitMQ (bijv. order.created)
-- [ ] Unit test voor minimaal 1 endpoint
+- [x] GET /health
+- [x] POST /orders (opslaan in orders-db)
+- [x] GET /orders (ophalen uit orders-db)
+- [x] Na POST: publish event naar RabbitMQ (bijv. order.created)
+- [x] Unit test voor minimaal 1 endpoint
 
 ## 3. Worker service (intern)
 - [ ] Consumer die luistert op RabbitMQ queue
