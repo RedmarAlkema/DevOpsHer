@@ -1,9 +1,9 @@
 # TODO (werkvolgorde)
 
 ## 0. Repository basis
-- [ ] README.md invullen (wat is het project + hoe run je het)
-- [ ] .env.example invullen met alle variabelen
-- [ ] .gitignore aanvullen (Python, venv, __pycache__, .env)
+- [x] README.md invullen (wat is het project + hoe run je het)
+- [x] .env.example invullen met alle variabelen
+- [x] .gitignore aanvullen (Python, venv, __pycache__, .env)
 
 ## 1. Docker compose basis
 - [ ] docker-compose.yml: rabbitmq + orders-db + worker-db + order-api + order-worker
