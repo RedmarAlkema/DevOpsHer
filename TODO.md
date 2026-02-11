@@ -5,10 +5,10 @@
 - [x] .env.example invullen met alle variabelen
 - [x] .gitignore aanvullen (Python, venv, __pycache__, .env)
 
-## 1. Docker compose basis
-- [ ] docker-compose.yml: rabbitmq + orders-db + worker-db + order-api + order-worker
-- [ ] Volumes voor databases (data persistent)
-- [ ] Healthchecks (optioneel maar netjes)
+## 1. Docker compose basis ✓
+- [x] docker-compose.yml: rabbitmq + orders-db + worker-db + order-api + order-worker
+- [x] Volumes voor databases (data persistent)
+- [x] Healthchecks (optioneel maar netjes)
 
 ## 2. Order API (extern)
 - [ ] GET /health

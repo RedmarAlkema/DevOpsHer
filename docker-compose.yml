@@ -1,4 +1,5 @@
 services:
+  # ===== Message Queue =====
   rabbitmq:
     image: rabbitmq:3.13-management
     container_name: devopsher-rabbitmq
@@ -18,5 +19,96 @@ services:
       timeout: 5s
       retries: 10
 
+  # ===== Databases =====
+  orders-db:
+    image: postgres:16-alpine
+    container_name: devopsher-orders-db
+    hostname: orders-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_ORDERS_DB:-orders_db}
+      POSTGRES_USER: ${POSTGRES_ORDERS_USER:-orders_user}
+      POSTGRES_PASSWORD: ${POSTGRES_ORDERS_PASSWORD:-orders_secret_password_change_me}
+    volumes:
+      - orders_db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_ORDERS_USER:-orders_user}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  worker-db:
+    image: postgres:16-alpine
+    container_name: devopsher-worker-db
+    hostname: worker-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_WORKER_DB:-worker_db}
+      POSTGRES_USER: ${POSTGRES_WORKER_USER:-worker_user}
+      POSTGRES_PASSWORD: ${POSTGRES_WORKER_PASSWORD:-worker_secret_password_change_me}
+    volumes:
+      - worker_db_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_WORKER_USER:-worker_user}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ===== Services =====
+  order-api:
+    build:
+      context: ./order-api
+      dockerfile: Dockerfile
+    container_name: devopsher-order-api
+    hostname: order-api
+    ports:
+      - "8000:8000"
+    environment:
+      POSTGRES_HOST: ${POSTGRES_ORDERS_HOST:-orders-db}
+      POSTGRES_PORT: ${POSTGRES_ORDERS_PORT:-5432}
+      POSTGRES_DB: ${POSTGRES_ORDERS_DB:-orders_db}
+      POSTGRES_USER: ${POSTGRES_ORDERS_USER:-orders_user}
+      POSTGRES_PASSWORD: ${POSTGRES_ORDERS_PASSWORD:-orders_secret_password_change_me}
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-rabbitmq}
+      RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+      RABBITMQ_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-guest}
+    depends_on:
+      orders-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  order-worker:
+    build:
+      context: ./order-worker
+      dockerfile: Dockerfile
+    container_name: devopsher-order-worker
+    hostname: order-worker
+    environment:
+      POSTGRES_HOST: ${POSTGRES_WORKER_HOST:-worker-db}
+      POSTGRES_PORT: ${POSTGRES_WORKER_PORT:-5432}
+      POSTGRES_DB: ${POSTGRES_WORKER_DB:-worker_db}
+      POSTGRES_USER: ${POSTGRES_WORKER_USER:-worker_user}
+      POSTGRES_PASSWORD: ${POSTGRES_WORKER_PASSWORD:-worker_secret_password_change_me}
+      RABBITMQ_HOST: ${RABBITMQ_HOST:-rabbitmq}
+      RABBITMQ_PORT: ${RABBITMQ_PORT:-5672}
+      RABBITMQ_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-guest}
+    depends_on:
+      worker-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
 volumes:
   rabbitmq_data:
+  orders_db_data:
+  worker_db_data:
