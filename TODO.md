@@ -18,9 +18,9 @@
 - [x] Unit test voor minimaal 1 endpoint
 
 ## 3. Worker service (intern)
-- [ ] Consumer die luistert op RabbitMQ queue
-- [ ] Verwerking: schrijf order_id weg in worker-db (processed_orders)
-- [ ] Unit test voor de message handler/logica
+- [x] Consumer die luistert op RabbitMQ queue (exchange `orders.exchange`, queue `orders.queue`, routing key `order.created`)
+- [x] Verwerking: schrijf order_id weg in worker-db (processed_orders)
+- [x] Unit test voor de message handler/logica
 
 ## 4. Documentatie voor assessment
 - [ ] docs/architecture.md: korte uitleg (services, db’s, queue)

@@ -12,8 +12,9 @@ RABBITMQ_USER = os.getenv("RABBITMQ_USER", "guest")
 RABBITMQ_PASSWORD = os.getenv("RABBITMQ_PASSWORD", "guest")
 RABBITMQ_VHOST = os.getenv("RABBITMQ_VHOST", "/")
 
-RABBITMQ_EXCHANGE = os.getenv("RABBITMQ_EXCHANGE", "orders.events")
-RABBITMQ_QUEUE = os.getenv("RABBITMQ_QUEUE", "orders.created")
+# exchange/queue names should match the infrastructure description
+RABBITMQ_EXCHANGE = os.getenv("RABBITMQ_EXCHANGE", "orders.exchange")
+RABBITMQ_QUEUE = os.getenv("RABBITMQ_QUEUE", "orders.queue")
 RABBITMQ_ROUTING_KEY = os.getenv("RABBITMQ_ROUTING_KEY", "order.created")
 
 
